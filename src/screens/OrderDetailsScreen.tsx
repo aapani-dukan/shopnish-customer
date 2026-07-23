@@ -290,6 +290,8 @@ return (
 </View>
      </ScrollView> 
       {/* Sticky Bottom Track Button */}
+      {order?.status !== "fulfilled" &&
+ order?.status !== "cancelled" && (
       <View style={styles.footer}>
         <TouchableOpacity 
           style={styles.trackFullBtn}
@@ -298,6 +300,7 @@ return (
           <Text style={styles.trackFullBtnText}>Track Live Order</Text>
         </TouchableOpacity>
       </View>
+      )}
     </SafeAreaView>
   );
 }
