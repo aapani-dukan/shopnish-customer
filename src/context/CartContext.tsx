@@ -32,7 +32,7 @@ interface CartContextType {
   // addToCart में अब प्रोडक्ट ऑब्जेक्ट या आईडी के साथ 'variantId' भी पास होगा भाई
   addToCart: (product: any, sellerId?: number, variantId?: number, quantity?: number) => Promise<void>;
   removeFromCart: (cartItemId: number) => Promise<void>;
-  clearCart: () => void;
+  clearCart: () => Promise<void>;                        
   getCartTotal: () => number;
   getCartCount: () => number;
   refreshCart: () => Promise<void>;
@@ -113,7 +113,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const clearCart = () => setCart([]);
+  const clearCart = async () => {
+  setCart([]);
+  await refreshCart();
+};
 
   // ✅ 4. Calculations
  // ✅ फिक्स: प्रोडक्ट ऑब्जेक्ट से पुरानी प्राइस हटा दी, अब टाइपस्क्रिप्ट एकदम शांत है भाई!

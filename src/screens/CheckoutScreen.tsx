@@ -64,6 +64,8 @@ const remainingForFreeDelivery = Number(
 
       // 🌟 कड़क सुधार 1: अगर कार्ट स्क्रीन से लाइव डेटा आया है तो उसी 'passedCartItems' पर लूप चलाओ भाई, लोकल 'cart' पर नहीं!
       const finalCartList = passedCartItems && passedCartItems.length > 0 ? passedCartItems : cart;
+      console.log("===== CART ITEMS =====");
+console.log(JSON.stringify(finalCartList, null, 2));
 
       const itemsToOrder = finalCartList.map((item: any) => {
         
@@ -89,7 +91,10 @@ const remainingForFreeDelivery = Number(
         return {
           productId: item.productId || item.product?.id,
           variantId: finalVariantId, 
-          sellerId: item.product?.sellerId || item.sellerId, 
+          sellerId:
+    item.sellerId ||
+    item.seller?.id ||
+    item.product?.sellerId,
           quantity: Number(item.quantity || 1),
           unitPrice: currentUnitPrice,
           productPrice: currentUnitPrice, // बैकएंड को खुश करने के लिए दोनों चाबियाँ भेजीं
@@ -134,16 +139,41 @@ const remainingForFreeDelivery = Number(
   orderSource: "app",
   cartOrder: true,
 };
-
+console.log("🚀 STEP 1 : Place Order Started");
+console.log("🚀 STEP 2 : Sending Order Data");
+console.log(orderData);
+console.log(api.defaults.baseURL);
       const response = await api.post('/api/orders', orderData);
-
+console.log("🚀 STEP 3 : API Response Received");
+console.log(response.status);
+console.log(response.data);
       if (response.status === 201 || response.status === 200) {
-        clearCart();
-        navigation.replace('OrderSuccess', { orderId: response.data.id });
+        console.log("🚀 STEP 4 : Success Condition Passed");
+
+  console.log("Order ID =", response.data.id);
+  console.log("Master Order ID =", response.data.masterOrderId);
+  console.log("Response =", response.data);
+       await clearCart();
+       console.log("🚀 STEP 5 : Cart Cleared");
+        navigation.replace('OrderSuccess', { orderId: response.data.id ??
+        response.data.masterOrderId ??
+        response.data.data?.id });
       }
     } catch (error: any) {
+      console.log("❌ STEP ERROR");
+
+  console.log("message =", error.message);
+
+  console.log("response =", error.response);
+
+  console.log("response.data =", error.response?.data);
+
+  console.log("status =", error.response?.status);
+
+  console.log(error);
       Alert.alert("ओह!", error.response?.data?.message || "ऑर्डर प्लेस करने में समस्या आई।");
     } finally {
+      console.log("🚀 STEP 7 : Finally Block");
       setLoading(false);
     }
   };

@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../lib/queryClient';
 import { useCart } from '../context/CartContext';
 import { Trash2, Plus, Minus, ChevronRight, ShoppingBag, Truck, Info } from 'lucide-react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 export default function CartScreen() {
   const navigation = useNavigation<any>();
   const queryClient = useQueryClient();
@@ -54,7 +54,15 @@ export default function CartScreen() {
       handleRemove(cartItem);
     }
   };
+useFocusEffect(
+  React.useCallback(() => {
+    queryClient.invalidateQueries({
+      queryKey: ["/api/cart"],
+    });
 
+    refreshCart();
+  }, [])
+);
   const handleRemove = (cartItem: any) => {
     const productId = cartItem.productId || cartItem.product?.id;
     const variantId = cartItem.variantId || cartItem.variant?.id || null;
