@@ -8,12 +8,13 @@ const auth = getAuth();
  const baseURL = "https://api.shopnish.com"; // Production URL
 const api = axios.create({
   baseURL: baseURL, // 🔥 अब यह डिब्बा पूरी तरह डायनेमिक हो गया भाई साहब!
-  timeout: 15000, 
+  timeout: 60000, 
   headers: {
     "Content-Type": "application/json",
   },
 });
 api.interceptors.request.use(async (config) => {
+
   try {
     const user = auth.currentUser;
     
@@ -41,11 +42,15 @@ api.interceptors.request.use(async (config) => {
 });
 
 api.interceptors.response.use(
+
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
-      console.warn("🔒 Session expired, redirecting to login...");
-    }
+
+   console.log("❌ AXIOS ERROR");
+    console.log("message =", error.message);
+    console.log("code =", error.code);
+    console.log("status =", error.response?.status);
+    console.log("data =", error.response?.data);
     return Promise.reject(error);
   }
 );

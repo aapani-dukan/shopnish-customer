@@ -73,7 +73,6 @@ const trendingProductsAI =
 
 const recentlyViewedProducts =
   productsData?.recentlyViewedProducts || [];
-  console.log("🔥 HOME API RESPONSE =", productsData);
 console.log("🔥 PRODUCTS LENGTH =", products.length);
 
   const { data: layoutSections = [] } = useQuery<any[]>({
@@ -117,24 +116,19 @@ useFocusEffect(
   }, [])
 );
 useEffect(() => {
-  console.log(
-    "🔥 QUERY DATA CHANGED =",
-    subCategories
-  );
+  
 }, [subCategories]);
 useEffect(() => {
-  console.log(
-    "🔥 TYPE CHECK",
+  
     Array.isArray(subCategories),
     subCategories
-  );
+  
 }, [subCategories]);
   const handleBannerPress = (bannerItem: any) => {
   if (!bannerItem) return;
 
   // 1. Debugging के लिए (इसे बाद में हटा सकते हैं)
-  console.log("🎯 Banner Clicked Data:", bannerItem);
-
+  
   // 2. डेटा को सही जगह से निकालें (Directly from bannerItem)
   const productId = bannerItem.productId;
   const categoryId = bannerItem.categoryId;
@@ -429,10 +423,9 @@ if(shop){
         }
       }
     });
-console.log(
-  "🔥 FINAL SECTIONS =",
+
   list.map(x => x.type)
-);
+
     return list;
  }, [
   categories,
@@ -462,10 +455,7 @@ console.log(
           onRefresh={refetchProducts}
           refreshing={productsLoading}
         renderItem={({ item }: { item: any }) => {
-          console.log(
-    "🔥 RENDER ITEM TYPE =",
-    item.type
-  );
+         
   switch (item.type) {
     case 'HEADER_CONTENT':
       return (
